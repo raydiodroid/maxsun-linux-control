@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maxsun-linux-control"
+version = "0.1.0"
+description = "Open-source Linux RGB lighting and onboard MAXSUN View LCD controller for MAXSUN motherboards (MS-iCraft Z890 Pacific)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "RaydioDroid"}
+]
+keywords = ["maxsun", "linux", "rgb", "argb", "hidraw", "lcd", "z890", "icraft"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Hardware",
+]
+dependencies = [
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+maxsun-ctl = "maxsun_control.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

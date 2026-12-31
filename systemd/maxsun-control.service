@@ -1,0 +1,23 @@
+[Unit]
+Description=MAXSUN Motherboard Linux RGB & View LCD Controller Daemon
+After=default.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+Environment=MAXSUN_RGB_MODE=aurora
+Environment=MAXSUN_RGB_EFFECT=rainbow
+Environment=MAXSUN_RGB_BRIGHTNESS=75
+Environment=MAXSUN_RGB_FPS=15
+Environment=MAXSUN_RGB_SPEED=0.55
+EnvironmentFile=-%h/.config/maxsun-control.env
+ExecStart=%h/.local/bin/maxsun-ctl daemon --interval 2.0 --title "Z890 PACIFIC" --screen-mode dashboard --screen-brightness 75 --rgb-mode ${MAXSUN_RGB_MODE} --rgb-effect ${MAXSUN_RGB_EFFECT} --rgb-brightness ${MAXSUN_RGB_BRIGHTNESS} --rgb-fps ${MAXSUN_RGB_FPS} --rgb-speed ${MAXSUN_RGB_SPEED} --rgb-hysteresis 1.5
+Restart=on-failure
+RestartSec=5
+OOMScoreAdjust=500
+MemoryMax=128M
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

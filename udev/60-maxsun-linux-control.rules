@@ -1,0 +1,18 @@
+# MAXSUN Motherboard Linux RGB & Onboard View Display udev rules
+# Grants non-root desktop/group access ONLY to the two MAXSUN motherboard USB controllers:
+#   - 0cf2:7750  ENE MS-ARGB (onboard 5V ARGB / lighting controller: USB EP0 control + HID)
+#   - 0416:5021  Maxsun USB_HID (onboard 3.4" MAXSUN View LCD: dual hidraw interfaces)
+#
+# Install:
+#   sudo cp udev/60-maxsun-linux-control.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=hidraw --subsystem-match=usb
+
+# ENE MS-ARGB (0cf2:7750) — usbdevfs (/dev/bus/usb/BBB/DDD) for SK43 EP0 control transfers
+SUBSYSTEM=="usb", ATTR{idVendor}=="0cf2", ATTR{idProduct}=="7750", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# ENE MS-ARGB (0cf2:7750) — hidraw Interface 1 (0xEC report)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0cf2", ATTRS{idProduct}=="7750", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# MAXSUN View 3.4" LCD (0416:5021) — hidraw Interface 0 (64B cmd) & Interface 1 (1024B bulk)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="5021", MODE="0660", GROUP="plugdev", TAG+="uaccess"
