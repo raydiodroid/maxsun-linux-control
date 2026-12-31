@@ -1,6 +1,10 @@
 # maxsun-linux-control
 
+**English** | [简体中文](README.zh-CN.md)
+
 Open-source Linux driver, CLI (`maxsun-ctl`), and telemetry daemon for **MAXSUN** motherboard onboard RGB lighting and **MAXSUN View** 3.4" USB LCD screens — built and reverse-engineered for the **MAXSUN MS-iCraft Z890 Pacific** on Ubuntu 24.04.
+
+![maxsun-linux-control showcase](docs/assets/demo-showcase.png)
 
 - **Zero native C/libusb build dependencies**: talks directly to Linux `/dev/hidraw*` and `/dev/bus/usb/BBB/DDD` (`USBDEVFS_CONTROL`) using Python's standard library + `Pillow`.
 - **Hardware-safe by design**: firmware-flashing opcodes (`0416:5021` `cmd=0x02 sub=0x04`) and ENE 8051 flash/erase/reset registers (`0cf2:7750` `0xF000..0xFFFF`) are **unconditionally blocked** in driver code.
